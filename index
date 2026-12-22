@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Hadir</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#14213d;font:16px/1.5 system-ui,sans-serif}
+main{max-width:440px;margin:auto;background:#fff;min-height:100vh}
+header{background:#14213d;color:#fff;padding:24px;border-bottom:6px solid #fca311}
+h1{margin:0;font-size:1.6rem}header p{margin:4px 0 0}
+form,#selesai{padding:8px 24px 32px}
+label{display:block;margin-top:16px;font-weight:600}
+input,select{width:100%;margin-top:4px;padding:12px;font:inherit;border:1px solid #8d99ae;border-radius:6px;background:#fff}
+button{width:100%;margin-top:24px;padding:14px;font:inherit;font-weight:700;background:#fca311;color:#14213d;border:0;border-radius:6px}
+button:disabled{opacity:.6}
+#pesan{color:#b00020}
+</style></head><body><main>
+<header><h1>Daftar Hadir</h1><p>Isi data Anda, lalu tekan Kirim kehadiran.</p></header>
+<form id="f">
+<label>Nama lengkap<input name="nama" required maxlength="100"></label>
+<label>Asal sekolah<input name="sekolah" required maxlength="100"></label>
+<label>Tahun lulus<input name="tahun" type="number" min="1990" max="2035" required></label>
+<label>Penerima PIP<select name="pip" required><option value="">Pilih</option><option>Ya</option><option>Tidak</option></select></label>
+<label>Jurusan<input name="jurusan" required maxlength="100"></label>
+<label>No HP<input name="hp" type="tel" required placeholder="08xxxxxxxxxx"></label>
+<button id="b">Kirim kehadiran</button>
+<p id="pesan" role="alert"></p>
+</form>
+<div id="selesai" hidden><h2>Kehadiran tercatat</h2><p id="nama"></p></div>
+</main>
+<script>
+const URL_API = 'TEMPEL_LINK_EXEC_DI_SINI';
+const f = document.getElementById('f'), b = document.getElementById('b'), p = document.getElementById('pesan');
+f.onsubmit = async e => {
+  e.preventDefault();
+  b.disabled = true; b.textContent = 'Mengirim…'; p.textContent = '';
+  try {
+    const r = await fetch(URL_API, { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+    const h = await r.json();
+    if (!h.ok) throw new Error(h.pesan);
+    f.hidden = true;
+    document.getElementById('selesai').hidden = false;
+    document.getElementById('nama').textContent = 'Terima kasih, ' + h.nama + '.';
+  } catch (err) {
+    p.textContent = err.message;
+    b.disabled = false; b.textContent = 'Kirim kehadiran';
+  }
+};
+</script></body></html>
