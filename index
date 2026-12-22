@@ -29,7 +29,7 @@ button:disabled{opacity:.6}
 <div id="selesai" hidden><h2>Kehadiran tercatat</h2><p id="nama"></p></div>
 </main>
 <script>
-const URL_API = 'TEMPEL_LINK_EXEC_DI_SINI';
+const URL_API = 'https://script.google.com/macros/s/AKfycbyo1z20h_4L9jgxZj8W1TAjgFAO-zwQMrq6wNy6Y0ixiJv33d7UF6MTfJpuilkY1Yg4Tw/exec';
 const f = document.getElementById('f'), b = document.getElementById('b'), p = document.getElementById('pesan');
 f.onsubmit = async e => {
   e.preventDefault();
